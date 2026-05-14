@@ -22,7 +22,20 @@ useEffect(() => {
   );
 }, [tasklist]);
   const [task,setTask]=useState({});
-  const [theme, setTheme] = useState("theme1");
+const [theme, setTheme] = useState(() => {
+
+  return localStorage.getItem("theme")
+    || "theme1";
+
+});
+useEffect(() => {
+
+  localStorage.setItem(
+    "theme",
+    theme
+  );
+
+}, [theme]);
   return (
     <div className={`app ${theme}`}>
     <Header  theme={theme}
